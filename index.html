@@ -8,13 +8,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@600&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F2EDF3;--ink:#33203F;--soft:#E4D9E8;--flame:#F0A640;--rose:#C9728A;--sage:#B9C7B2;--muted:#6B5A75;
+/* ===== الخلفية والألوان: غيّر الألوان من هنا ===== */
+:root{--bg:#F2EDF3;--bg2:#E6D6EA;--ink:#33203F;--soft:#E4D9E8;--flame:#F0A640;--rose:#C9728A;--sage:#B9C7B2;--muted:#6B5A75;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1E1326;--ink:#F2EDF3;--soft:#2D1D38;--muted:#B9A8C4}}
-:root[data-theme="dark"]{--bg:#1E1326;--ink:#F2EDF3;--soft:#2D1D38;--muted:#B9A8C4}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1E1326;--bg2:#2E1B3A;--ink:#F2EDF3;--soft:#2D1D38;--muted:#B9A8C4}}
+:root[data-theme="dark"]{--bg:#1E1326;--bg2:#2E1B3A;--ink:#F2EDF3;--soft:#2D1D38;--muted:#B9A8C4}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Tajawal",system-ui,sans-serif;font-size:17px;line-height:1.7}
+body{margin:0;background:var(--bg);background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%) fixed;color:var(--ink);font-family:"Tajawal",system-ui,sans-serif;font-size:17px;line-height:1.7;min-height:100vh}
 h1,h2,h3,.logo{font-family:"Reem Kufi","Tajawal",serif;font-weight:600;line-height:1.25;margin:0}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--flame);outline-offset:3px}
@@ -30,7 +31,6 @@ header{display:flex;justify-content:space-between;align-items:center;padding:18p
 .btn.main{background:var(--ink);color:var(--bg)}
 .btn.main:hover{background:var(--flame);border-color:var(--flame);color:#33203F}
 .btn.alt:hover{background:var(--soft)}
-/* hero candle */
 .hc{position:relative;width:220px;height:320px;margin:0 auto}
 .glow{position:absolute;left:50%;top:-30px;width:340px;height:340px;margin-left:-170px;background:radial-gradient(circle,rgba(240,166,64,.5),transparent 65%);animation:pulse 4s ease-in-out infinite}
 .flame{position:absolute;left:50%;top:40px;width:34px;height:72px;margin-left:-17px;background:radial-gradient(ellipse at 50% 72%,#fff3c4 0 18%,#F0A640 46%,#E0702F 100%);border-radius:50% 50% 50% 50%/72% 72% 28% 28%;transform-origin:50% 100%;animation:flick 1.7s ease-in-out infinite}
@@ -40,16 +40,20 @@ header{display:flex;justify-content:space-between;align-items:center;padding:18p
 @keyframes flick{0%,100%{transform:scale(1,1) rotate(-1.5deg)}30%{transform:scale(.94,1.05) rotate(1.5deg)}60%{transform:scale(1.03,.96) rotate(-1deg)}}
 @keyframes pulse{0%,100%{opacity:.8}50%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.flame,.glow{animation:none}}
-/* sections */
 section{padding:56px 0}
 h2{font-size:clamp(28px,4vw,38px);margin-bottom:28px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
-.tile{background:var(--t);color:#33203F;border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:6px;min-height:340px}
-.tile:nth-child(even){border-radius:22px 22px 70px 22px}
-.art{height:130px;display:grid;place-items:end center;margin-bottom:12px}
+/* ===== شكل المنتجات ===== */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+.tile{background:var(--t);color:#33203F;border-radius:26px;padding:14px 14px 20px;display:flex;flex-direction:column;gap:6px}
+.tile:nth-child(even){border-radius:26px 26px 70px 26px}
+.ph{position:relative;aspect-ratio:1/1;border-radius:18px;overflow:hidden;background:rgba(255,255,255,.4);display:grid;place-items:end center;padding-bottom:26px;margin-bottom:10px}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile h3,.tile p,.tile .row{padding-inline:8px}
 .tile h3{font-size:22px}
 .tile p{margin:0;flex:1;font-size:16px}
-.tile .btn{align-self:flex-start;padding:7px 20px;font-size:15px;border-color:#33203F;color:#33203F;margin-top:10px}
+.tile .row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px}
+.price{font-weight:700;font-size:19px}
+.tile .btn{padding:7px 20px;font-size:15px;border-color:#33203F;color:#33203F}
 .tile .btn:hover{background:#33203F;color:#fff}
 .mini{position:relative;background:#33203F;width:96px;height:90px;border-radius:12px}
 .mini::before{content:"";position:absolute;top:-3px;inset-inline:6px;height:14px;border-radius:50%;background:rgba(255,255,255,.35)}
@@ -59,6 +63,30 @@ h2{font-size:clamp(28px,4vw,38px);margin-bottom:28px}
 .mini.box{width:118px;height:84px;border-radius:6px}
 .mini.box::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:14px;margin-left:-7px;background:var(--flame)}
 .mini.box::before{display:none}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:-8px 0 24px}
+.chip{background:none;border:1.5px solid var(--ink);color:var(--ink);border-radius:99px;padding:5px 18px;font:inherit;font-size:15px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.badge{position:absolute;top:10px;inset-inline-start:10px;z-index:2;background:#33203F;color:#F2EDF3;font-size:13px;font-weight:700;border-radius:99px;padding:2px 12px}
+.badge.limited{background:var(--flame);color:#33203F}
+.badge.soldout{background:#fff;color:#33203F}
+.tile.out .ph img{filter:grayscale(.8);opacity:.7}
+.tile .btn.off{opacity:.45;pointer-events:none}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;background:var(--f);color:#33203F;border-radius:32px;padding:20px}
+.feat .ph{margin:0;aspect-ratio:4/3;padding-bottom:36px}
+.feat h2{margin-bottom:10px}
+.feat p{margin:0 0 18px;max-width:38ch}
+.feat .btn{border-color:#33203F;color:#33203F;background:none}
+.feat .btn:hover{background:#33203F;color:#fff}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;padding:0;margin:0;list-style:none}
+.steps li{background:var(--soft);border-radius:22px;padding:22px}
+.steps h3{font-size:20px;margin-bottom:6px}
+.steps p{margin:0;color:var(--muted);font-size:16px}
+.pol{max-width:60ch;padding-inline-start:20px;font-size:18px}
+.revs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.rev{background:var(--soft);border-radius:22px;padding:22px;margin:0}
+.rev p{margin:0 0 10px}
+.rev cite{font-style:normal;color:var(--muted);font-size:15px}
+@media (max-width:760px){.feat{grid-template-columns:1fr}}
 .about{max-width:60ch;font-size:19px}
 .contact{background:var(--ink);color:var(--bg);border-radius:28px;padding:44px 28px;text-align:center}
 .contact h2{margin-bottom:20px}
@@ -92,13 +120,23 @@ footer{padding:28px 0 36px;text-align:center;color:var(--muted);font-size:15px}
 
   <section id="products">
     <h2 data-i="ph"></h2>
-    <div class="grid">
-      <div class="tile" style="--t:#E9C9D2"><div class="art"><div class="mini"></div></div><h3 data-i="n1"></h3><p data-i="d1"></p><a class="btn" data-wa="n1" data-i="buy" href="#"></a></div>
-      <div class="tile" style="--t:#F6D8A8"><div class="art"><div class="mini pillar"></div></div><h3 data-i="n2"></h3><p data-i="d2"></p><a class="btn" data-wa="n2" data-i="buy" href="#"></a></div>
-      <div class="tile" style="--t:#B9C7B2"><div class="art"><div class="mini bowl"></div></div><h3 data-i="n3"></h3><p data-i="d3"></p><a class="btn" data-wa="n3" data-i="buy" href="#"></a></div>
-      <div class="tile" style="--t:#D8CCE3"><div class="art"><div class="mini box"></div></div><h3 data-i="n4"></h3><p data-i="d4"></p><a class="btn" data-wa="n4" data-i="buy" href="#"></a></div>
-    </div>
+    <div class="chips" id="chips"></div>
+    <div class="grid" id="grid"></div>
   </section>
+
+  <section id="featsec" hidden><div class="feat" id="feat"></div></section>
+
+  <section>
+    <h2 data-i="hh"></h2>
+    <ol class="steps">
+      <li><h3 data-i="s1"></h3><p data-i="s1d"></p></li>
+      <li><h3 data-i="s2"></h3><p data-i="s2d"></p></li>
+      <li><h3 data-i="s3"></h3><p data-i="s3d"></p></li>
+    </ol>
+  </section>
+
+  <section id="polsec" hidden><h2 data-i="ph2"></h2><ul class="pol" id="pol"></ul></section>
+  <section id="revsec" hidden><h2 data-i="rh"></h2><div class="revs" id="revs"></div></section>
 
   <section>
     <h2 data-i="ah"></h2>
@@ -120,36 +158,99 @@ footer{padding:28px 0 36px;text-align:center;color:var(--muted);font-size:15px}
 <script>
 // WhatsApp numbers (country code + number, digits only). Each WhatsApp button opens one of them at random.
 var WHATSAPP = ["201002186853","201124807019"];
+
+/* =====================================================
+   المنتجات: كل منتج هو كتلة واحدة بين { }.
+   - لإضافة منتج جديد: انسخ كتلة كاملة والصقها بعد آخر كتلة (ومعاها الفاصلة).
+   - img: اسم الصورة اللي رفعتها على GitHub (لو فاضي أو مش موجودة بيظهر رسم بديل).
+   - price: السعر بالأرقام بس (سيبه "" لو مش عايز سعر يظهر).
+   - bg: لون خلفية الكارت.
+   - shape: شكل الرسم البديل: "" أو "pillar" أو "bowl" أو "box".
+   ===================================================== */
+/* التصنيفات: key لازم يطابق cat في المنتج */
+var CATS = [
+ {key:"candles",ar:"شموع معطرة",en:"Scented candles"},
+ {key:"decor",ar:"ديكور",en:"Decor"},
+ {key:"handmade",ar:"هاند ميد",en:"Handmade"},
+ {key:"gifts",ar:"بوكس هدايا",en:"Gift boxes"}
+];
+/* badge: "" أو "new" (جديد) أو "limited" (كمية محدودة) أو "soldout" (خلص).  featured:true = المنتج الكبير المميز (واحد بس) */
+/* آراء العملاء: ضيف هنا آراء حقيقية بس. لو سيبتها فاضية القسم بيختفي. مثال: {ar:"الشمعة ريحتها حلوة",en:"Lovely scent",who:"اسم العميلة"} */
+var REVIEWS = [];
+/* التوصيل والاستبدال: اكتب شروطك الحقيقية، سطر لكل شرط. لو فاضية القسم بيختفي. */
+var POLICY = {ar:[],en:[]};
+var PRODUCTS = [
+ {img:"product1.jpg",cat:"candles",badge:"",featured:true,price:"",bg:"#E9C9D2",shape:"",
+  ar:{n:"شمعة معطرة في برطمان",d:"شمعة مصبوبة يدويًا بريحة هادية. اسأل عن الروائح المتاحة."},
+  en:{n:"Scented jar candle",d:"A hand-poured candle with a calm scent. Ask about available scents."}},
+ {img:"product2.jpg",cat:"decor",badge:"",price:"",bg:"#F6D8A8",shape:"pillar",
+  ar:{n:"شموع ديكور",d:"أشكال وألوان تزيّن الترابيزة أو الرف."},
+  en:{n:"Decor candles",d:"Shapes and colors that dress up a table or a shelf."}},
+ {img:"product3.jpg",cat:"handmade",badge:"",price:"",bg:"#B9C7B2",shape:"bowl",
+  ar:{n:"قطع هاند ميد",d:"قطع صغيرة معمولة بإيد، وكل واحدة مختلفة عن التانية."},
+  en:{n:"Handmade pieces",d:"Small pieces made by hand, each one different from the next."}},
+ {img:"product4.jpg",cat:"gifts",badge:"",price:"",bg:"#D8CCE3",shape:"box",
+  ar:{n:"بوكس هدايا",d:"شموع وقطع هاند ميد في بوكس جاهز للإهداء."},
+  en:{n:"Gift box",d:"Candles and handmade pieces in a box that’s ready to give."}}
+];
+
 var T = {
  ar:{h1:"شموع وهاند ميد بتتعمل بإيد، واحدة واحدة",sub:"شموع معطرة ومنتجات هاند ميد لبيتك أو لهدية تفرّح حد. اطلب على واتساب وإحنا نجهّزهالك.",order:"اطلب على واتساب",see:"شوف المنتجات",ph:"المنتجات",
-  n1:"شمعة معطرة في برطمان",d1:"شمعة مصبوبة يدويًا بريحة هادية. اسأل عن الروائح المتاحة.",
-  n2:"شموع ديكور",d2:"أشكال وألوان تزيّن الترابيزة أو الرف.",
-  n3:"قطع هاند ميد",d3:"قطع صغيرة معمولة بإيد، وكل واحدة مختلفة عن التانية.",
-  n4:"بوكس هدايا",d4:"شموع وقطع هاند ميد في بوكس جاهز للإهداء.",buy:"اطلب",
+  cur:"جنيه",buy:"اطلب",all:"الكل",fh:"منتج مميز",hh:"إزاي تطلب",s1:"اختار منتجك",s1d:"شوف المنتجات واختار اللي عجبك.",s2:"ابعتلنا على واتساب",s2d:"دوس اطلب وهتفتحلك رسالة جاهزة بإسم المنتج.",s3:"نأكد معاك",s3d:"بنتفق على التفاصيل والتوصيل ونجهّز طلبك.",ph2:"التوصيل والاستبدال",rh:"آراء العملاء",b_new:"جديد",b_limited:"كمية محدودة",b_soldout:"خلص",
   ah:"عن كرينال",at:"كرينال مشروع صغير بنعمل فيه الشموع والمنتجات الهاند ميد بإيدينا. كل قطعة بتتعمل بعناية، وبنستقبل الطلبات على واتساب وإنستجرام.",
   ch:"عايز تطلب أو تسأل؟",wa:"كلمنا على واتساب",ig:"ابعتلنا على إنستجرام",msg:"أهلاً كرينال، عايز أطلب: ",msg0:"أهلاً كرينال، عندي سؤال عن المنتجات"},
  en:{h1:"Candles and handmade pieces, made by hand one at a time",sub:"Scented candles and handmade products for your home or a gift that makes someone’s day. Order on WhatsApp and we’ll prepare it for you.",order:"Order on WhatsApp",see:"See products",ph:"Products",
-  n1:"Scented jar candle",d1:"A hand-poured candle with a calm scent. Ask about available scents.",
-  n2:"Decor candles",d2:"Shapes and colors that dress up a table or a shelf.",
-  n3:"Handmade pieces",d3:"Small pieces made by hand, each one different from the next.",
-  n4:"Gift box",d4:"Candles and handmade pieces in a box that’s ready to give.",buy:"Order",
+  cur:"EGP",buy:"Order",all:"All",fh:"Featured",hh:"How to order",s1:"Pick your piece",s1d:"Browse the products and choose what you like.",s2:"Message us on WhatsApp",s2d:"Tap Order and a ready message with the product name opens.",s3:"We confirm with you",s3d:"We agree on the details and delivery, then prepare your order.",ph2:"Delivery and exchange",rh:"Customer reviews",b_new:"New",b_limited:"Limited",b_soldout:"Sold out",
   ah:"About Crenal",at:"Crenal is a small business making candles and handmade products by hand. Every piece is made with care, and we take orders on WhatsApp and Instagram.",
   ch:"Want to order or ask a question?",wa:"Message us on WhatsApp",ig:"Message us on Instagram",msg:"Hi Crenal, I’d like to order: ",msg0:"Hi Crenal, I have a question about your products"}
 };
-function setLang(l){
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
+var filt="all";
+function card(p,l,d){
+  var t=p[l], out=p.badge==="soldout";
+  var img=p.img?'<img src="'+esc(p.img)+'" alt="'+esc(t.n)+'" loading="lazy" onerror="this.remove()">':"";
+  var bd=p.badge?'<span class="badge '+esc(p.badge)+'">'+d["b_"+p.badge]+"</span>":"";
+  var price=p.price?'<span class="price">'+esc(p.price)+" "+d.cur+"</span>":"<span></span>";
+  return '<div class="tile'+(out?" out":"")+'" style="--t:'+esc(p.bg)+'"><div class="ph">'+bd+'<div class="mini '+esc(p.shape)+'"></div>'+img+'</div>'
+    +"<h3>"+esc(t.n)+"</h3><p>"+esc(t.d)+'</p><div class="row">'+price
+    +'<a class="btn'+(out?" off":"")+'" data-wa="'+esc(t.n)+'" href="#">'+d.buy+"</a></div></div>";
+}
+function render(l){
   var d=T[l];
-  document.documentElement.lang=l;
-  document.documentElement.dir=l==="ar"?"rtl":"ltr";
-  document.getElementById("lang").textContent=l==="ar"?"EN":"عربي";
-  document.querySelectorAll("[data-i]").forEach(function(e){e.textContent=d[e.dataset.i]});
+  document.getElementById("chips").innerHTML=[{key:"all",ar:d.all,en:d.all}].concat(CATS).map(function(c){
+    return '<button type="button" class="chip" data-c="'+c.key+'" aria-pressed="'+(c.key===filt)+'">'+esc(c[l])+"</button>"}).join("");
+  document.querySelectorAll(".chip").forEach(function(b){b.onclick=function(){filt=b.dataset.c;render(cur);wire(cur)}});
+  document.getElementById("grid").innerHTML=PRODUCTS.filter(function(p){return filt==="all"||p.cat===filt}).map(function(p){return card(p,l,d)}).join("");
+  var f=PRODUCTS.filter(function(p){return p.featured})[0], fs=document.getElementById("featsec");
+  fs.hidden=!f;
+  if(f){var t=f[l],img=f.img?'<img src="'+esc(f.img)+'" alt="'+esc(t.n)+'" onerror="this.remove()">':"";
+    document.getElementById("feat").style.setProperty("--f",f.bg);
+    document.getElementById("feat").innerHTML='<div class="ph"><div class="mini '+esc(f.shape)+'"></div>'+img+'</div><div><h2>'+esc(t.n)+"</h2><p>"+esc(t.d)+"</p>"+(f.price?'<p class="price">'+esc(f.price)+" "+d.cur+"</p>":"")+'<a class="btn" data-wa="'+esc(t.n)+'" href="#">'+d.buy+"</a></div>";}
+  var pl=POLICY[l]||[];
+  document.getElementById("polsec").hidden=!pl.length;
+  document.getElementById("pol").innerHTML=pl.map(function(x){return "<li>"+esc(x)+"</li>"}).join("");
+  document.getElementById("revsec").hidden=!REVIEWS.length;
+  document.getElementById("revs").innerHTML=REVIEWS.map(function(r){return '<figure class="rev"><p>'+esc(r[l])+"</p><cite>"+esc(r.who||"")+"</cite></figure>"}).join("");
+}
+function wire(l){
+  var d=T[l];
   document.querySelectorAll("[data-wa]").forEach(function(a){
-    var k=a.dataset.wa, text=k?d.msg+d[k]:d.msg0;
+    var k=a.dataset.wa, text=k?d.msg+k:d.msg0;
     a.dataset.text=text;
     a.href="https://wa.me/"+WHATSAPP[0]+"?text="+encodeURIComponent(text);
     // each click opens one of the two numbers at random, so orders are shared between them
     a.onclick=function(){a.href="https://wa.me/"+WHATSAPP[Math.floor(Math.random()*WHATSAPP.length)]+"?text="+encodeURIComponent(a.dataset.text)};
     a.target="_blank"; a.rel="noopener";
   });
+}
+function setLang(l){
+  var d=T[l];
+  document.documentElement.lang=l;
+  document.documentElement.dir=l==="ar"?"rtl":"ltr";
+  document.getElementById("lang").textContent=l==="ar"?"EN":"عربي";
+  document.querySelectorAll("[data-i]").forEach(function(e){e.textContent=d[e.dataset.i]});
+  render(l);
+  wire(l);
   try{localStorage.setItem("crenal-lang",l)}catch(e){}
 }
 var cur="ar";
