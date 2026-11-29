@@ -180,18 +180,15 @@ var REVIEWS = [];
 /* التوصيل والاستبدال: اكتب شروطك الحقيقية، سطر لكل شرط. لو فاضية القسم بيختفي. */
 var POLICY = {ar:[],en:[]};
 var PRODUCTS = [
- {img:"product1.jpg",cat:"candles",badge:"",featured:true,price:"",bg:"#E9C9D2",shape:"",
-  ar:{n:"شمعة معطرة في برطمان",d:"شمعة مصبوبة يدويًا بريحة هادية. اسأل عن الروائح المتاحة."},
-  en:{n:"Scented jar candle",d:"A hand-poured candle with a calm scent. Ask about available scents."}},
- {img:"product2.jpg",cat:"decor",badge:"",price:"",bg:"#F6D8A8",shape:"pillar",
-  ar:{n:"شموع ديكور",d:"أشكال وألوان تزيّن الترابيزة أو الرف."},
-  en:{n:"Decor candles",d:"Shapes and colors that dress up a table or a shelf."}},
- {img:"product3.jpg",cat:"handmade",badge:"",price:"",bg:"#B9C7B2",shape:"bowl",
-  ar:{n:"قطع هاند ميد",d:"قطع صغيرة معمولة بإيد، وكل واحدة مختلفة عن التانية."},
-  en:{n:"Handmade pieces",d:"Small pieces made by hand, each one different from the next."}},
- {img:"product4.jpg",cat:"gifts",badge:"",price:"",bg:"#D8CCE3",shape:"box",
-  ar:{n:"بوكس هدايا",d:"شموع وقطع هاند ميد في بوكس جاهز للإهداء."},
-  en:{n:"Gift box",d:"Candles and handmade pieces in a box that’s ready to give."}}
+ {img:"tin-candle.jpg",cat:"candles",badge:"",price:"120",bg:"#F6D8A8",shape:"bowl",
+  ar:{n:"شمعة العلبة المزخرفة",d:"شمع صويا في علبة معدنية بنقش مندالا، بغطاء."},
+  en:{n:"Decorative tin candle",d:"Soy wax in a mandala tin, with a lid."}},
+ {img:"petite-bougie.jpg",cat:"candles",badge:"",price:"120",bg:"#E9C9D2",shape:"",
+  ar:{n:"بوجي بيتيت أسود",d:"برطمان زجاج أسود بغطاء خشب ولابل لؤلؤي. الريحة: فراولة."},
+  en:{n:"Petite bougie black",d:"Black glass jar with wooden lid and a pearly label. Scent: strawberry."}},
+ {img:"cyla.jpg",cat:"candles",badge:"",featured:true,price:"320",bg:"#D8CCE3",shape:"",
+  ar:{n:"شمعة سايلا",d:"شمعتنا الأكبر بفتيلتين خشب، في برطمان أسود بغطاء خشب."},
+  en:{n:"Cyla candle",d:"Our larger candle with two wooden wicks, in a black jar with wooden lid."}}
 ];
 
 var T = {
@@ -217,6 +214,7 @@ function card(p,l,d){
 }
 function render(l){
   var d=T[l];
+  document.getElementById("chips").hidden=CATS.length<2;
   document.getElementById("chips").innerHTML=[{key:"all",ar:d.all,en:d.all}].concat(CATS).map(function(c){
     return '<button type="button" class="chip" data-c="'+c.key+'" aria-pressed="'+(c.key===filt)+'">'+esc(c[l])+"</button>"}).join("");
   document.querySelectorAll(".chip").forEach(function(b){b.onclick=function(){filt=b.dataset.c;render(cur);wire(cur)}});
